@@ -1,15 +1,27 @@
-Welcome to your new dbt project!
+# dbt Project Starter
 
-### Using the starter project
+A dbt project scaffold for developing SQL transformations as version-controlled models. The repository follows dbt's standard layout for models, analyses, macros, seeds, snapshots, and tests. The project configuration currently uses the name `dbt_project` and includes the starter example configuration.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Repository layout
 
+- `models/` — SQL models and model configuration
+- `analyses/` — exploratory SQL analyses
+- `macros/` — reusable Jinja/SQL macros
+- `seeds/` — small CSV inputs managed by dbt
+- `snapshots/` — configuration for tracking changes to source records
+- `tests/` — data quality tests
+- `dbt_project.yml` — project name, paths, and model defaults
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Requirements
+
+Install dbt Core and the adapter for the warehouse you intend to use. Configure a matching profile in `~/.dbt/profiles.yml`; the project expects a profile named `dbt_project`.
+
+## Common commands
+
+```bash
+dbt debug
+dbt run
+dbt test
+```
+
+Run these commands from the repository root after configuring the adapter and profile. Add project-specific models, sources, and tests before relying on this starter for production data. See the [dbt documentation](https://docs.getdbt.com/) for adapter setup and command details.
